@@ -101,7 +101,7 @@ make security                               # the chip, the seed storage, PIN se
   Firefox gives each install its own `moz-extension://<id>`: the wallet then says the bridge does not know it and shows the command. Restart
   the stack with `QOREBIT_EXTENSION_ORIGINS=moz-extension://<id>` (stop it by process group first, and tell the user).
 - `demo-site`: `make demo-site` in the background (a static server on :8080); check with `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/`.
-  Tell the user to open it with the extension loaded: **Sign in with QoreChain** connects and signs on the device, then *Send*.
+  Tell the user to open it with the extension loaded: **Sign in with Qorebit** connects and signs on the device, then *Send*.
 
 ## 7. Hand over
 

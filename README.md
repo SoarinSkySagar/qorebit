@@ -24,6 +24,24 @@ how AI was used is [AI_USAGE.md](AI_USAGE.md).
 post-quantum key ([`AA825C37…5101A5`](https://explore.qore.network/tx/AA825C370AC815864C84843EEB3251E6DE6B26C19F033772984B3AF95C5101A5)) and sent 10 QOR
 ([`ECF133DD…D1743`](https://explore.qore.network/tx/ECF133DD57D540CCDBB5DE58E74A10360ED35BAAE5F1BD35587CB9F7A95D1743)). From the same board: a smart account and its spending rule, a 1 of 2 multisig (create, fund, propose, vote, run), a Cross-VM call from an EVM-lane account, and fUSD, fETH and fBTC sends. All hashes, heights and explorer links are in [PROOF.md](PROOF.md).
 
+## Try it
+
+Three ways, from least to most effort. Only the third needs an install.
+
+1. **No install.** Watch the demo video and read [PROOF.md](PROOF.md): every feature has a transaction on the testnet that you can open on the explorer.
+2. **A website and QoreX, no install of ours.** Open the hosted demo site, <https://qorebit-demo.vercel.app>, with the QoreX extension set to the testnet
+   (`qorechain-diana`): *Sign in with QoreX*, then *Send with QoreX*. The Qorebit buttons on that page need the Qorebit extension and a signer (route 3).
+3. **The Qorebit extension, with no board.** The firmware runs in an emulator with its screen and two buttons in a window (needs Rust, Node and Python: `make install`, or `make setup-emu` for the emulator only; `make doctor` checks it):
+   ```bash
+   make web-emu       # emulator + bridge + device window + wallet website on http://localhost:5173
+   make extension     # Chrome / Brave / Edge: builds extension/dist (Firefox: make extension-firefox)
+   ```
+   To skip building the extension, download `qorebit-chrome-extension-0.2.0.zip` from the [latest release](https://github.com/SoarinSkySagar/qorebit/releases/latest) and unzip it
+   (Chrome, Brave, Edge; Firefox builds with `make extension-firefox`, see the walkthrough). The extension still needs the bridge from `make web-emu`, or a board with `make board-panel`.
+   Then in Chrome open `chrome://extensions`, switch on **Developer mode**, **Load unpacked**, choose `extension/dist` (or the unzipped folder), and open the hosted demo site above (or run
+   `make demo-site` for http://localhost:8080) and press **Sign in with Qorebit**. The window's buttons approve, the way the board's two buttons do. Steps for each browser:
+   [walkthrough.md, section 6f](walkthrough.md#6f-the-browser-extension-side-panel-and-websites). With a board, `make board-panel` replaces `make web-emu`.
+
 ## Open hardware and a verifiable chip
 
 Qorebit runs on the **Baochip-1x**, a security chip that is open down to the silicon, on the **Dabao** board, which is open too. So the wallet
