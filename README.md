@@ -1,5 +1,7 @@
 # Qorebit
 
+[![Built on QoreChain](https://build.qorechain.io/badge/qorebit.svg)](https://build.qorechain.io/p/qorebit)
+
 A hardware wallet for [QoreChain](https://qorechain.io) on the Baochip-1x (Dabao board), with **two buttons**:
 left is 0 / reject, right is 1 / approve. The device holds the keys, reads every transaction itself, shows it on
 its own screen, and signs only after you press the right button and enter the signing PIN.
