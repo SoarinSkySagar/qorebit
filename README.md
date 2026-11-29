@@ -24,6 +24,24 @@ how AI was used is [AI_USAGE.md](AI_USAGE.md).
 post-quantum key ([`AA825C37…5101A5`](https://explore.qore.network/tx/AA825C370AC815864C84843EEB3251E6DE6B26C19F033772984B3AF95C5101A5)) and sent 10 QOR
 ([`ECF133DD…D1743`](https://explore.qore.network/tx/ECF133DD57D540CCDBB5DE58E74A10360ED35BAAE5F1BD35587CB9F7A95D1743)). From the same board: a smart account and its spending rule, a 1 of 2 multisig (create, fund, propose, vote, run), a Cross-VM call from an EVM-lane account, and fUSD, fETH and fBTC sends. All hashes, heights and explorer links are in [PROOF.md](PROOF.md).
 
+## Documentation
+
+| Read | What it is |
+|---|---|
+| [Try it](#try-it) | three ways to try Qorebit, from no install to the emulator with the browser extension |
+| [walkthrough.md](walkthrough.md) | step by step: set up, set the PIN, send, tokens, Cross-VM, multisig, smart accounts, sign-in, the extension |
+| [PROOF.md](PROOF.md) | every testnet transaction with its hash, height and explorer link |
+| [SUBMISSION.md](SUBMISSION.md) | what the QoreChain fest asks for and how Qorebit answers it |
+| [HARDWARE.md](HARDWARE.md) | pin connections and board bring-up (virtual display and panel modes) on the open Baochip-1x / Dabao |
+| [AI_USAGE.md](AI_USAGE.md) | how AI was used and who did what |
+| [firmware/dabao-app-qorebit/README.md](firmware/dabao-app-qorebit/README.md) | the firmware: screens, buttons, signing path |
+| [extension/STORE.md](extension/STORE.md) | publishing the browser extension (Chrome Web Store, Firefox Add-ons) and what its zips contain |
+| [apps/web/README.md](apps/web/README.md) | the generated `create-qorechain-dapp` app that connects QoreX or Qorebit and sends a transaction |
+| [companion/STARTER-README.md](companion/STARTER-README.md) | the starter's own README, kept in `companion/` (the website) |
+| [.claude/skills/setup/SKILL.md](.claude/skills/setup/SKILL.md) | the `/setup` skill for Claude Code: builds and starts everything |
+| [CLAUDE.md](CLAUDE.md) | notes for coding agents working in this repository |
+| [LICENSE](LICENSE) | MIT |
+
 ## Try it
 
 Three ways, from least to most effort. Only the third needs an install.
