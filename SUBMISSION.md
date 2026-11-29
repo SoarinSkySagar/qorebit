@@ -20,7 +20,7 @@ live demo show 16 Dec, payouts 17 to 22 Dec, follow-on QOR grants from January 2
 | QoreChain tech usage, verified in the repo and on chain | 25% | QoreSign 0.2.0 and qorechain-pqc 0.2.3 in `package.json`; the hybrid signature, PQC key registration, Cross-VM, smart accounts and tokens as testnet transactions (section 4) |
 | Post-quantum correctness and security | 20% | the Rust signer matches `@qorechain/qoresign` byte for byte; both signatures are verified on the device before release; the device decodes and shows what it signs; no API signs a bare digest |
 | Originality | 15% | a QoreChain hardware wallet: keys and ML-DSA-87 on a two-button device with its own PIN, not a browser or phone wallet; built on **open-source, verifiable hardware** (the Baochip-1x RTL and the Dabao board are CERN-OHL-W-2.0, boot code checkable with `make audit`); to our knowledge possibly the first post-quantum hardware wallet on such hardware (unverified claim) |
-| Clarity, UX and documentation | 15% | README, walkthrough, `/setup` skill, HARDWARE.md, this file, DEMO.md |
+| Clarity, UX and documentation | 15% | README, walkthrough, `/setup` skill, HARDWARE.md, this file |
 
 Jurors score by hand, check the repo items themselves and may ask finalists for a change (48 hours). Checks that must pass for any category:
 public GitHub repo under **MIT or Apache-2.0** (the licence file must be detected by GitHub), a **README**, **video up to 3 minutes** showing the
@@ -55,7 +55,7 @@ What Quantum Pass asks for, and where Qorebit stands:
 | Requirement | Qorebit |
 |---|---|
 | A small original QoreChain app, tool, game or bot | a hardware wallet and its companion: original, built since 10 Nov |
-| Connect QoreX (on Testnet) | **Built, not yet run against a real QoreX** (28 Nov): `apps/web/src/WalletConnect.tsx` connects QoreX (`window.qorex.native`: enable, getKey, signAndBroadcast) or Qorebit and sends a `MsgSend`; `extension/demo` also has *Sign in with QoreX* (signArbitrary). Checked against a stand-in wallet only: run it with the real QoreX on the testnet and put the tx hash in README and PROOF.md. Earlier note: **Open.** The organisers' answer (27 Nov): "the companion app needs to connect QoreX", so registration alone may not be enough. Nothing in the companion talks to QoreX yet; find out what QoreX exposes (provider or wallet standard) and build the connection, or ask what they accept |
+| Connect QoreX (on Testnet) | **Built, not yet run against a real QoreX** (28 Nov): `apps/web/src/WalletConnect.tsx` connects QoreX (`window.qorex.native`: enable, getKey, signAndBroadcast) or Qorebit and sends a `MsgSend`; `extension/demo` also has *Sign in with QoreX* (signArbitrary). Checked against a stand-in wallet only: run it with the real QoreX on the testnet and put the tx hash in README and PROOF.md. `extension/demo` can also send through QoreX (*Send with QoreX*, `signAndBroadcast`, the `MsgSend` bytes match the generated app's). Organisers' rules (28-29 Nov): a QoreX transaction looks like any hybrid one on chain, so a memo proves nothing: show the QoreX approval and the confirmed tx on explore.qore.network in the video, put the hash in the README, and send from your linked QoreX address or one listed under Testnet addresses on the project page. Earlier note: **Open.** The organisers' answer (27 Nov): "the companion app needs to connect QoreX", so registration alone may not be enough. Nothing in the companion talks to QoreX yet; find out what QoreX exposes (provider or wallet standard) and build the connection, or ask what they accept |
 | Deploy on the testnet | organisers confirmed (27 Nov): no contract needed; an app that runs against the testnet and sends real transactions from the listed `qor1…` addresses is fine |
 | Complete one hybrid-signed transaction | yes in practice; the organisers want the tx hash on explore.qore.network in the README. **Open: copy one real hash from the wallet's Activity screen into README and PROOF.md** |
 | Use `create-qorechain-dapp` | organisers (27 Nov): starting the companion from the `fullstack-web` starter counts; jurors check by hand, so keep the generated structure and put the exact command in the README. **Done (27 Nov):** the starter was generated with the command in the README and its skeleton merged into `companion/` (the wallet's code was copied on top, not generated). The README says exactly that |
@@ -118,7 +118,7 @@ How we checked it
 We build this AI-natively: Claude Code wrote most of the code and docs under the author's direction; AI_USAGE.md logs it, including what it got wrong.
 ```
 
-**Repository:** `https://github.com/SoarinSkySagar/qorebit` (MIT, `LICENSE`). **Video:** see [DEMO.md](DEMO.md) (a 3 minute script). **Demo:** none hosted
+**Repository:** `https://github.com/SoarinSkySagar/qorebit` (MIT, `LICENSE`). **Video:** a 3 minute screen and board recording. **Demo:** none hosted
 (the wallet needs a local bridge); judges can run `make demo`, no hardware. **Country** (Regional): the author's.
 
 ## 4. Kits and network features: tick only what is true
@@ -170,7 +170,7 @@ the transaction hashes are copied from the Activity screen.
 | Registration complete (GitHub, details, X, QoreX on Testnet) | author to confirm |
 | Testnet `qor1…` addresses on the form | to do |
 | PROOF.md with transaction hashes | to do: copy them from the testnet explorer |
-| Video, up to 3 minutes | to do: record with [DEMO.md](DEMO.md) |
+| Video, up to 3 minutes | to do: record (unscripted) |
 | Cover image (treat as required: Rules say so, Start says optional) | to do: 16:9, at least 1200 x 675, up to 5 MB |
 | Create the project on the form now (name, tagline, category, description) and link the repo | to do: commits only show once it is linked; the form is the submission |
 | Choose the registration level to match the category (the sign-up asks for Quantum Pass, Intermediate, Advanced or Expert) | author to confirm |

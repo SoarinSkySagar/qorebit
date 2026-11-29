@@ -109,7 +109,7 @@ make stack                # ML-DSA-87 stack need (the firmware gives signing 416
 - They said the app itself must connect QoreX (a wallet being Qorebit does not replace it), and that the generated app should be visible in its own folder:
   `apps/web` = `create-qorechain-dapp@0.14.0 --template fullstack-web` output, structure kept; added `src/WalletConnect.tsx` (QoreX via `window.qorex.native`, or Qorebit
   via `window.qorechain`, one `MsgSend`, explorer link) and two lines in `App.tsx`. QoreX docs: docs.qorechain.io/qorex/dapp-integration (detect `window.qorex`, never `window.keplr`;
-  testnet chain id `qorechain-diana`). `extension/demo` has *Sign in with QoreX* (`signArbitrary`). Tested with stand-in wallets only; the hybrid tx should be sent through QoreX.
+  testnet chain id `qorechain-diana`). `extension/demo` has *Sign in with QoreX* (`signArbitrary`) and *Send with QoreX* (`signAndBroadcast`, hand-encoded `MsgSend`). The organisers said a memo does not prove which wallet sent it: the video shows the QoreX approval and the explorer; the sender must be the linked QoreX address or a listed testnet address. Tested with stand-in wallets only; the hybrid tx should be sent through QoreX.
 
 ## The wallet UI and the extension provider
 
@@ -153,7 +153,7 @@ make stack                # ML-DSA-87 stack need (the firmware gives signing 416
 
 ## The fest this is entered in (QoreChain "Build Before Q-Day", build.qorechain.io)
 
-- Read `SUBMISSION.md` first: criteria, category analysis, form text, checklist. `DEMO.md` = 3 minute video script, `PROOF.md` = testnet
+- Read `SUBMISSION.md` first: criteria, category analysis, form text, checklist. `PROOF.md` = testnet
   hashes (fill from real transactions only), `AI_USAGE.md` = the Best AI-Native Build log. Re-read build.qorechain.io `/rules`, `/prizes`,
   `/faq` before editing them: the organisers may change them (last read 27 Nov 2026).
 - Deadline **2 Dec 2026 23:59 UTC**; no submit button, the project form is the submission. Judging: works as described 25%, QoreChain tech

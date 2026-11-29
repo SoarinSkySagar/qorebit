@@ -20,7 +20,7 @@ Arguments (optional, any order). **Default: the emulator** (anyone can run it, n
 - `demo-site`: also serve the demo website for sites (`window.qorechain`: Sign In With QoreChain, send) on http://localhost:8080.
 
 The human-readable version of these steps is `walkthrough.md`: point the user to it. For the QoreChain fest (what is judged, the video
-script, the checklist) point to `SUBMISSION.md` and `DEMO.md`; this skill does not edit them.
+script, the checklist) point to `SUBMISSION.md`; this skill does not edit them.
 
 Track the steps with a task list and tell the user in one line what each step is doing. Long builds take
 minutes: run them in the background and wait for them to finish rather than polling.

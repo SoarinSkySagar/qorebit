@@ -10,23 +10,28 @@
     button { background: #7c3aed; color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 650; cursor: pointer; }
     input { width: 100%; padding: 9px 11px; margin: 4px 0 10px; background: #140e24; color: #f3eeff; border: 1px solid #302452; border-radius: 9px; font: inherit; }
     pre { background: #140e24; border: 1px solid #302452; border-radius: 10px; padding: 12px; white-space: pre-wrap; word-break: break-all; min-height: 48px; }
+    #tx a { color: #c4b5fd; font-weight: 650; }
+    .note { background: #2a1d4d; border: 1px solid #7c3aed; border-radius: 10px; padding: 10px 12px; color: #f3eeff; }
     .muted { color: #a397c4; font-size: 13px; }
   </style>
 </head>
 <body>
   <h1>Qorebit demo site</h1>
+  <p class="note"><b>Note:</b> signing in and sending with Qorebit needs the Qorebit browser extension, its bridge and the board. Without them, only the QoreX buttons below work (they need the QoreX extension, on the testnet).</p>
   <p class="muted">A tiny page that uses <code>window.qorechain</code> (Qorebit) or <code>window.qorex</code> (QoreX). Qorebit needs its extension, the bridge and the device; QoreX needs its own extension. Use the testnet or devnet.</p>
   <p id="status" class="muted">Looking for the wallet…</p>
 
-  <h2>1. Sign in with QoreChain</h2>
+  <h2>1. Sign in with Qorebit</h2>
   <p class="muted">Press the button: the wallet asks to connect this site (the first time), then to sign a sign-in message on your device. No password, no pasting.</p>
-  <button id="signin">Sign in with QoreChain</button>
+  <button id="signin">Sign in with Qorebit</button>
   <p id="who" class="muted"></p>
 
   <h2>1b. Or sign in with QoreX</h2>
   <p class="muted">The same site can use the QoreX wallet instead. QoreX asks to connect this site, then shows the sign-in message and signs it with both keys (secp256k1 and ML-DSA-87). Network: the testnet, <code>qorechain-diana</code> (switch QoreX to it first).</p>
   <button id="qorex-signin">Sign in with QoreX</button>
   <p id="qorex-status" class="muted">Looking for QoreX…</p>
+  <p class="muted">After signing in with QoreX you can send a transaction through it: fill in the receiver and amount in step 2, then press the button below. QoreX shows the decoded message and the fee, adds the ML-DSA-87 layer and broadcasts.</p>
+  <button id="qorex-send" disabled>Send with QoreX</button>
 
   <h2>2. Send a transaction</h2>
   <p class="muted">Available once you are signed in.</p>
@@ -38,6 +43,7 @@
 
   <h2>Result</h2>
   <pre id="out">nothing yet</pre>
+  <p id="tx"></p>
   <script src="demo.js"></script>
 </body>
 </html>

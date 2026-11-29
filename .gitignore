@@ -68,3 +68,4 @@ extension/store/
 
 # Generated app build output
 apps/web/dist/
+.vercel

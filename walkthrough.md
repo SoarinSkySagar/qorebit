@@ -5,7 +5,7 @@ Qorebit is a hardware wallet for QoreChain with **two buttons**. You do not need
 7 and 8 flash it. An agent can do all of this for you: run **`/setup`** in Claude Code (see section 10).
 
 **Reviewing it for the QoreChain fest?** The five minute path: `make setup-emu`, `make demo`, then section 5 (PIN, faucet, register the key, send,
-reject) and `make test-emu` in section 9. What the fest asks for and how Qorebit answers it: [SUBMISSION.md](SUBMISSION.md); the video script: [DEMO.md](DEMO.md).
+reject) and `make test-emu` in section 9. What the fest asks for and how Qorebit answers it: [SUBMISSION.md](SUBMISSION.md).
 
 Tested on Linux x86-64. The emulator and website also run on macOS (the local devnet node is Linux-only; use the
 Testnet tab there).

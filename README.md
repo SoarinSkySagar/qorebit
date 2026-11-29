@@ -16,8 +16,13 @@ signature scheme, and the two-button input. It is a research prototype and has n
 **Open hardware, verifiable chip:** it runs on the open-source Baochip-1x silicon and the open Dabao board, so the whole stack from the RTL to the website can be read and checked ([details](#open-hardware-and-a-verifiable-chip)). To our knowledge this may be the first post-quantum hardware wallet built on open-source, verifiable hardware.
 
 **QoreChain "Build Before Q-Day" entry.** What the fest asks for, how Qorebit answers it, the form text and the open items are in
-[SUBMISSION.md](SUBMISSION.md); the 3 minute video script is [DEMO.md](DEMO.md); testnet transactions go in [PROOF.md](PROOF.md);
+[SUBMISSION.md](SUBMISSION.md); testnet transactions go in [PROOF.md](PROOF.md);
 how AI was used is [AI_USAGE.md](AI_USAGE.md).
+
+**Testnet proof (`qorechain-diana`).** A hybrid (secp256k1 + ML-DSA-87) transaction sent through QoreX, 100 QOR to the Qorebit account:
+[`17D7E853…DAC62`](https://explore.qore.network/tx/17D7E853085837B7AC4C201EFDAA68DFDF8DAB160CC5BDA0CEFB3881E0DDAC62). The Qorebit board then registered its
+post-quantum key ([`AA825C37…5101A5`](https://explore.qore.network/tx/AA825C370AC815864C84843EEB3251E6DE6B26C19F033772984B3AF95C5101A5)) and sent 10 QOR
+([`ECF133DD…D1743`](https://explore.qore.network/tx/ECF133DD57D540CCDBB5DE58E74A10360ED35BAAE5F1BD35587CB9F7A95D1743)). From the same board: a smart account and its spending rule, a 1 of 2 multisig (create, fund, propose, vote, run), a Cross-VM call from an EVM-lane account, and fUSD, fETH and fBTC sends. All hashes, heights and explorer links are in [PROOF.md](PROOF.md).
 
 ## Open hardware and a verifiable chip
 
@@ -164,7 +169,7 @@ without a passphrase (`make test-rust`, vectors in `tests/vectors.json`, regener
 
 | Path | What |
 |---|---|
-| `SUBMISSION.md`, `DEMO.md`, `PROOF.md`, `AI_USAGE.md` | the QoreChain fest: criteria and form text, the video script, testnet hashes, AI log |
+| `SUBMISSION.md`, `PROOF.md`, `AI_USAGE.md` | the QoreChain fest: criteria and form text, testnet hashes, AI log |
 | `extension/` | Chrome and Firefox extensions, `window.qorechain`, `demo/` (the demo website), `STORE.md` |
 | `crates/qorebit-signer` | `no_std` + `alloc`: BIP-39 → keys, transaction decoding and policy, hybrid signing |
 | `firmware/dabao-app-qorebit` | the Xous app: protocol, screens, two-button input, PIN, recovery, storage (host build = emulator) |
