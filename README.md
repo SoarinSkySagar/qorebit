@@ -29,6 +29,7 @@ post-quantum key ([`AA825C37…5101A5`](https://explore.qore.network/tx/AA825C37
 | Read | What it is |
 |---|---|
 | [Try it](#try-it) | three ways to try Qorebit, from no install to the emulator with the browser extension |
+| [docs/README.md](docs/README.md) | **the user guide**: step-by-step chapters with device screenshots (setup, PIN, recovery words, passphrase, accounts, send, tokens, apps, the extension, troubleshooting) |
 | [walkthrough.md](walkthrough.md) | step by step: set up, set the PIN, send, tokens, Cross-VM, multisig, smart accounts, sign-in, the extension |
 | [PROOF.md](PROOF.md) | every testnet transaction with its hash, height and explorer link |
 | [SUBMISSION.md](SUBMISSION.md) | what the QoreChain fest asks for and how Qorebit answers it |
@@ -206,6 +207,7 @@ without a passphrase (`make test-rust`, vectors in `tests/vectors.json`, regener
 | Path | What |
 |---|---|
 | `SUBMISSION.md`, `PROOF.md`, `AI_USAGE.md` | the QoreChain fest: criteria and form text, testnet hashes, AI log |
+| `docs/` | the user guide: eight chapters with device screenshots in `docs/img/` |
 | `extension/` | Chrome and Firefox extensions, `window.qorechain`, `demo/` (the demo website), `STORE.md` |
 | `crates/qorebit-signer` | `no_std` + `alloc`: BIP-39 → keys, transaction decoding and policy, hybrid signing |
 | `firmware/dabao-app-qorebit` | the Xous app: protocol, screens, two-button input, PIN, recovery, storage (host build = emulator) |
@@ -248,6 +250,7 @@ selected network.
   companion app, the extensions and the tests are new in this repository (first commit 10 Nov 2026).
 * **Xous** (`xous-core/`, the `btchip/xous-core` fork, branch `devcon8-workshop`) and the **Baochip-1x / Dabao** by the Baochip project.
 * **`@qorechain/qoresign` 0.2.0, `@qorechain/pqc` 0.2.3** (QoreChain): the reference the signer is tested against.
+* **`@qorechain/qorex-types` 0.1.0** (QoreChain, Apache-2.0): in `apps/web`, the types and detection helpers for the QoreX provider (`getQorexNative`, `hasCapability`, `qorexSignAndBroadcast`).
 * **`@qorechain/sdk` 0.14.0 and `create-qorechain-dapp` 0.14.0** (QoreChain): `companion/` was started from the scaffolder's `fullstack-web` starter.
   The command we ran (into a scratch folder):
   ```

@@ -13,7 +13,7 @@ leave a row empty until it exists.** Network: `qorechain-diana` (testnet).
 | Smart account owner, multisig member, token sender | Account 1 | `qor1kzr7j3rg9j749e8x2g6kc2hyracvnhvxyh74pm` |
 | Cross-VM caller (board, EVM lane) | EVM 1 | `qor1ejen6temwzh6m4mnlel34r6ulzpsddwqfv2fum` (`0xccb33d2f3b70afadd773fe7f1a8f5cf88306b5c0`) |
 | Multisig second member | Account 2 | `qor12je2klx0qu7f3xx7mekcccj3gdnma3fauhkch4` |
-| Funds Account 1 through QoreX | QoreX account | `qor16qg03qnndz6zzgz02ezda5agyrjwcyh4m3eh77` |
+| Funds Account 1 through QoreX | linked QoreX account (linked on the project page, so not in the list of testnet addresses) | `qor16qg03qnndz6zzgz02ezda5agyrjwcyh4m3eh77` |
 
 ## Transactions
 

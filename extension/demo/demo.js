@@ -80,9 +80,14 @@ $("send").onclick = async () => {
 
 // ---- QoreX: the same site, a different wallet. QoreX injects window.qorex (never window.keplr). signArbitrary signs a message with the account's
 // classical key (ADR-36) and with ML-DSA-87; a server verifies both with verifyMessageWithChain from @qorechain/qoresign. This page only shows it.
+// Some QoreX builds refuse signArbitrary ("not yet supported", before any prompt; @qorechain/qorex-types 0.1.0 says so): then this just connects, and the
+// send below (signAndBroadcast) still works.
 const QOREX_CHAIN = "qorechain-diana";
 let qorexAccount = null;
-const qorex = () => (typeof window.qorex?.native?.signArbitrary === "function" ? window.qorex.native : null);
+const qorex = () => {
+  const n = window.qorex?.native;
+  return n && typeof n.enable === "function" && typeof n.getKey === "function" && typeof n.signAndBroadcast === "function" ? n : null;
+};
 function qorexReady() {
   $("qorex-status").textContent = qorex() ? "QoreX found." : "QoreX not found: install the QoreX extension and reload this page.";
   $("qorex-signin").disabled = !qorex();
@@ -96,11 +101,18 @@ $("qorex-signin").onclick = async () => {
     if (!native) throw new Error("QoreX not found");
     await native.enable(QOREX_CHAIN); // one approval per site: it only reveals the public address
     const { bech32Address } = await native.getKey(QOREX_CHAIN);
-    const message = `Sign in to the Qorebit demo site (${location.host})\nAccount: ${bech32Address}\nNonce: ${nonce()}\nIssued At: ${new Date().toISOString()}`;
-    const signature = await native.signArbitrary(QOREX_CHAIN, bech32Address, message);
-    const cut = (v) => (typeof v === "string" && v.length > 60 ? v.slice(0, 40) + `… (${v.length} chars)` : v);
     qorexAccount = bech32Address;
     $("qorex-send").disabled = false;
+    const message = `Sign in to the Qorebit demo site (${location.host})\nAccount: ${bech32Address}\nNonce: ${nonce()}\nIssued At: ${new Date().toISOString()}`;
+    let signature;
+    try {
+      signature = await native.signArbitrary(QOREX_CHAIN, bech32Address, message);
+    } catch (e) {
+      // this QoreX build does not sign messages for pages: the account is connected, sending still works
+      show({ connectedWith: "QoreX", account: bech32Address, chainId: QOREX_CHAIN, note: `this QoreX does not sign messages yet (${e?.message ?? e}); send a transaction below.` });
+      return;
+    }
+    const cut = (v) => (typeof v === "string" && v.length > 60 ? v.slice(0, 40) + `… (${v.length} chars)` : v);
     show({ signedInWith: "QoreX", account: bech32Address, chainId: QOREX_CHAIN, message, signature: JSON.parse(JSON.stringify(signature, (_k, v) => cut(v))) });
   } catch (e) { fail(e); }
 };

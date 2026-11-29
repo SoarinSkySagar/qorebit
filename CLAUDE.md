@@ -109,7 +109,7 @@ make stack                # ML-DSA-87 stack need (the firmware gives signing 416
 - They said the app itself must connect QoreX (a wallet being Qorebit does not replace it), and that the generated app should be visible in its own folder:
   `apps/web` = `create-qorechain-dapp@0.14.0 --template fullstack-web` output, structure kept; added `src/WalletConnect.tsx` (QoreX via `window.qorex.native`, or Qorebit
   via `window.qorechain`, one `MsgSend`, explorer link) and two lines in `App.tsx`. QoreX docs: docs.qorechain.io/qorex/dapp-integration (detect `window.qorex`, never `window.keplr`;
-  testnet chain id `qorechain-diana`). `extension/demo` has *Sign in with QoreX* (`signArbitrary`) and *Send with QoreX* (`signAndBroadcast`, hand-encoded `MsgSend`). The organisers said a memo does not prove which wallet sent it: the video shows the QoreX approval and the explorer; the sender must be the linked QoreX address or a listed testnet address. Tested with stand-in wallets only; the hybrid tx should be sent through QoreX.
+  testnet chain id `qorechain-diana`). `extension/demo` has *Sign in with QoreX* (`signArbitrary`) and *Send with QoreX* (`signAndBroadcast`, hand-encoded `MsgSend`). The organisers said a memo does not prove which wallet sent it: the video shows the QoreX approval and the explorer; the sender must be the linked QoreX address or a listed testnet address. The demo page's *Send with QoreX* was run with a real QoreX on 29 Nov (hash 17D7E853… in PROOF.md); `apps/web` uses `@qorechain/qorex-types` (detection, `signAndBroadcast`) and has only been run against a stand-in. `signArbitrary` worked on the author's QoreX, but the package says some builds refuse it: the demo page then just connects. The QoreX address (the author's linked one) has RDK / QoreSeal activity that is not Qorebit's: keep it out of the form's Testnet addresses.
 
 ## The wallet UI and the extension provider
 
@@ -163,6 +163,14 @@ make stack                # ML-DSA-87 stack need (the firmware gives signing 416
   from 4 Nov, a cover / featured image (Rules say required, Start says optional: make one), and a README that credits reused work (Quazar). Category: **Quantum Pass** (decided by the author, 27 Nov); `create-qorechain-dapp`: organisers said the `fullstack-web` starter counts (27 Nov); companion merged onto it. Still open: connect QoreX, a real tx hash in the README.
 - Keep claims verifiable: do not write a transaction hash, address, test count or "verified on hardware" that was not seen. Keep README
   "Honest status", `AI_USAGE.md` and `SUBMISSION.md` section 7 in step with the code when a feature lands.
+
+## The user guide (`docs/`)
+
+- `docs/README.md` indexes eight chapters (set up, accounts, send and tokens, device settings, apps, the extension, troubleshooting). Its pictures are device screens from `docs/img/`, rendered by the
+  firmware's own screen code: `cd firmware/dabao-app-qorebit && QOREBIT_SCREENS=<dir> cargo test --release dump_screens`, then scale the PPMs to 480x560 (the `make screens` recipe does this into `screens/`).
+  They are sample data (the addresses and amounts are not a real wallet's). The website is deliberately not pictured. Steps were written from the firmware flows and the companion source; the PIN change,
+  Forgot PIN, passphrase, restore and erase flows have not been run on a board by the author in this guide's session (unit tests cover them).
+- Keep the guide in step with the code: a button renamed in `companion/src/App.tsx`, or a flow changed in `flows.rs`, changes a chapter.
 
 ## Rules
 

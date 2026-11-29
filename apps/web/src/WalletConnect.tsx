@@ -1,27 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { MsgSend } from "cosmjs-types/cosmos/bank/v1beta1/tx";
+import { getQorexNative, hasCapability, qorexSignAndBroadcast } from "@qorechain/qorex-types";
 
 // Two ways to connect, side by side, and to send one hybrid-signed (secp256k1 + ML-DSA-87) transaction:
 //
 //  * QoreX      window.qorex.native (Keplr-style: enable, getKey, signAndBroadcast). QoreX shows the decoded message, adds the ML-DSA-87
-//               layer only the wallet can make, and broadcasts. Detected by window.qorex, never window.keplr.
+//               layer only the wallet can make, and broadcasts. Detected with @qorechain/qorex-types (window.qorex, never window.keplr).
 //               https://docs.qorechain.io/qorex/dapp-integration
 //  * Qorebit    window.qorechain (the Qorebit browser extension, whose keys live on a hardware wallet: the board shows the transaction
 //               and makes both signatures). qor_requestAccounts / qor_sendTransaction.
 
 const EXPLORER = "https://explore.qore.network";
-
-interface QorexNative {
-  capabilities?: string[];
-  enable(chainId: string): Promise<void>;
-  getKey(chainId: string): Promise<{ bech32Address: string; name?: string; algo?: string }>;
-  signAndBroadcast(req: {
-    chainId: string;
-    messages: { typeUrl: string; value: Uint8Array }[];
-    memo?: string;
-    gasLimit?: number;
-  }): Promise<{ txHash: string; code: number; height?: number | string; shield?: string }>;
-}
 
 interface QorechainProvider {
   request(args: { method: string; params?: unknown[] }): Promise<any>;
@@ -29,7 +18,6 @@ interface QorechainProvider {
 
 declare global {
   interface Window {
-    qorex?: { native?: QorexNative };
     qorechain?: QorechainProvider;
   }
 }
@@ -47,7 +35,7 @@ const short = (s: string, a = 10, b = 6): string => (s.length > a + b + 1 ? `${s
 /** QoreX injects window.qorex at page start; the extension for Qorebit injects window.qorechain. Look again a few times in case they are late. */
 function useDetected(): { qorex: boolean; qorebit: boolean } {
   const read = () => ({
-    qorex: typeof window.qorex?.native?.enable === "function" && typeof window.qorex?.native?.signAndBroadcast === "function",
+    qorex: hasCapability(getQorexNative(), "signAndBroadcast"),
     qorebit: typeof window.qorechain?.request === "function",
   });
   const [found, setFound] = useState(read);
@@ -82,7 +70,8 @@ export function WalletConnect({ chainId }: { chainId: string }): JSX.Element {
       setBusy(true);
       try {
         if (w === "qorex") {
-          const native = window.qorex!.native!;
+          const native = getQorexNative();
+          if (!native) throw new Error("QoreX not found: install the QoreX extension.");
           await native.enable(chainId); // one approval per site; it only reveals the public address
           const key = await native.getKey(chainId);
           setAccount(key.bech32Address);
@@ -118,7 +107,7 @@ export function WalletConnect({ chainId }: { chainId: string }): JSX.Element {
     try {
       if (wallet === "qorex") {
         const msg = MsgSend.fromPartial({ fromAddress: account, toAddress: to.trim(), amount: [{ denom: "uqor", amount: String(uqor) }] });
-        const res = await window.qorex!.native!.signAndBroadcast({
+        const res = await qorexSignAndBroadcast({
           chainId, // must be the network QoreX is on (switch it in the wallet; a page cannot)
           messages: [{ typeUrl: "/cosmos.bank.v1beta1.MsgSend", value: MsgSend.encode(msg).finish() }],
           memo,

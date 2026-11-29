@@ -4,6 +4,8 @@ Qorebit is a hardware wallet for QoreChain with **two buttons**. You do not need
 **emulator** with the device's screen drawn in a window on your computer. If you do have a Baochip Dabao board, sections
 7 and 8 flash it. An agent can do all of this for you: run **`/setup`** in Claude Code (see section 10).
 
+For a detailed, step-by-step guide with screenshots of every feature, see the **[user guide](docs/README.md)**.
+
 **Reviewing it for the QoreChain fest?** The five minute path: `make setup-emu`, `make demo`, then section 5 (PIN, faucet, register the key, send,
 reject) and `make test-emu` in section 9. What the fest asks for and how Qorebit answers it: [SUBMISSION.md](SUBMISSION.md).
 
