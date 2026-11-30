@@ -66,7 +66,7 @@ marked **BLIND**.
 
 ## 6. The three networks
 
-Switch in the header. All three go through the bridge (QoreChain's public endpoints allow no browser access).
+Switch in the header. All three go through the bridge's proxy (an allowlist of paths, and a check of the chain id before anything is signed).
 
 | Tab | Chain id | Use |
 |---|---|---|

@@ -22,8 +22,9 @@ leave a row empty until it exists.** Network: `qorechain-diana` (testnet).
 | Register the post-quantum key (`MsgRegisterPQCKeyV2`, classical-only with the proof of possession) | Account 1 (Qorebit board) | [`AA825C37…5101A5`](https://explore.qore.network/tx/AA825C370AC815864C84843EEB3251E6DE6B26C19F033772984B3AF95C5101A5) | 10936613 |
 | Send 10 QOR (hybrid secp256k1 + ML-DSA-87; the transaction carries `/qorechain.pqc.v1.PQCHybridSignature`) | Account 1 (Qorebit board) | [`ECF133DD…D1743`](https://explore.qore.network/tx/ECF133DD57D540CCDBB5DE58E74A10360ED35BAAE5F1BD35587CB9F7A95D1743) | 10936674 |
 | Send 100 QOR to Account 1, sent through QoreX (hybrid; carries `PQCHybridSignature`) | QoreX account | [`17D7E853…DAC62`](https://explore.qore.network/tx/17D7E853085837B7AC4C201EFDAA68DFDF8DAB160CC5BDA0CEFB3881E0DDAC62) | 10936589 |
+| Send 1 QOR from the QoreX account to itself, sent through QoreX (hybrid; carries `PQCHybridSignature`) | QoreX account | [`6E388064…412CE`](https://explore.qore.network/tx/6E388064FFC306A00D910F246A6FB9D3FEAB9D17111EF6D8F96CBE4D176412CE) | 11039779 |
 
-Read from the testnet REST (`api-testnet.qore.host`, `/cosmos/tx/v1beta1/txs/<hash>`) on 30 Nov 2026: all three have code 0. The chain records the signer, not the
+Read from the testnet REST (`api-testnet.qore.host`, `/cosmos/tx/v1beta1/txs/<hash>`) on 30 Nov 2026: all four have code 0. The chain records the signer, not the
 wallet brand, so that the 100 QOR send went through QoreX is shown in the demo video (the QoreX approval, then the explorer), not by the transaction itself.
 The token, multisig, smart-account and Cross-VM transactions are in the sections below.
 

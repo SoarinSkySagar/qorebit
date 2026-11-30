@@ -21,7 +21,7 @@ signature scheme, and the two-button input. It is a research prototype and has n
 how AI was used is [AI_USAGE.md](AI_USAGE.md).
 
 **Testnet proof (`qorechain-diana`).** A hybrid (secp256k1 + ML-DSA-87) transaction sent through QoreX, 100 QOR to the Qorebit account:
-[`17D7E853…DAC62`](https://explore.qore.network/tx/17D7E853085837B7AC4C201EFDAA68DFDF8DAB160CC5BDA0CEFB3881E0DDAC62). The Qorebit board then registered its
+[`17D7E853…DAC62`](https://explore.qore.network/tx/17D7E853085837B7AC4C201EFDAA68DFDF8DAB160CC5BDA0CEFB3881E0DDAC62), and a second one, 1 QOR from the QoreX account to itself: [`6E388064…412CE`](https://explore.qore.network/tx/6E388064FFC306A00D910F246A6FB9D3FEAB9D17111EF6D8F96CBE4D176412CE). The Qorebit board then registered its
 post-quantum key ([`AA825C37…5101A5`](https://explore.qore.network/tx/AA825C370AC815864C84843EEB3251E6DE6B26C19F033772984B3AF95C5101A5)) and sent 10 QOR
 ([`ECF133DD…D1743`](https://explore.qore.network/tx/ECF133DD57D540CCDBB5DE58E74A10360ED35BAAE5F1BD35587CB9F7A95D1743)). From the same board: a smart account and its spending rule, a 1 of 2 multisig (create, fund, propose, vote, run), a Cross-VM call from an EVM-lane account, and fUSD, fETH and fBTC sends. All hashes, heights and explorer links are in [PROOF.md](PROOF.md).
 
@@ -223,7 +223,7 @@ without a passphrase (`make test-rust`, vectors in `tests/vectors.json`, regener
 
 ## The networks and the bridge
 
-QoreChain's public endpoints send no CORS headers, so a browser can't call them. The bridge proxies exactly the
+QoreChain's public endpoints sent no CORS headers when the bridge was written (the testnet and mainnet ones have allowed browsers since 28 Nov 2026), and the website still goes through the bridge. The bridge proxies exactly the
 three networks in `tools/networks.json` (reads and the broadcast only, an allowlist of paths) and accepts only
 localhost origins. The website also checks, before signing, that the node it talks to reports the chain id of the
 selected network.

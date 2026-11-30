@@ -37,7 +37,7 @@ make stack                # ML-DSA-87 stack need (the firmware gives signing 416
   `SHAKE256("qorechain:pqc:v1|" + bech32 address + "|" + mnemonic)`. Address = `bech32("qor", ripemd160(sha256(pk)))`.
 - Proto3 canonical encoding: zero/empty fields are omitted (`proto.rs`).
 - Networks: mainnet `qorechain-vladi`, testnet `qorechain-diana`, local `qorechain-local`; fee floor 0.1 uqor/gas;
-  1 QOR = 10^6 uqor. The testnet/mainnet public REST has no CORS: browsers go through the bridge's `/proxy`.
+  1 QOR = 10^6 uqor. The testnet/mainnet public REST has sent CORS `*` since 28 Nov, but the website still goes through the bridge's `/proxy` (path allowlist, chain-id check).
 
 ## Firmware (`firmware/dabao-app-qorebit`)
 

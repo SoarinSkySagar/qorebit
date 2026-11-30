@@ -165,26 +165,28 @@ the transaction hashes are copied from the Activity screen.
 | Public repo, MIT `LICENSE` | done (confirm GitHub shows the licence) |
 | README with run steps, credits, honest limits | done |
 | Commits from 4 Nov | done (first commit 10 Nov) |
-| Kits and features ticked as in section 4 | to do, on the form |
-| Install the QoreChain Build GitHub App | to do, My space |
+| Kits and features ticked as in section 4 | done, on the form: all Verified except create-qorechain-dapp and Sign In With QoreChain, which cannot be verified automatically |
+| Install the QoreChain Build GitHub App | done (the commits show in the project's timeline) |
 | Registration complete (GitHub, details, X, QoreX on Testnet) | author to confirm |
-| Testnet `qor1…` addresses on the form | to do |
-| PROOF.md with transaction hashes | to do: copy them from the testnet explorer |
-| Video, up to 3 minutes | to do: record (unscripted) |
-| Cover image (treat as required: Rules say so, Start says optional) | to do: 16:9, at least 1200 x 675, up to 5 MB |
-| Create the project on the form now (name, tagline, category, description) and link the repo | to do: commits only show once it is linked; the form is the submission |
+| Testnet `qor1…` addresses on the form | done: the board's three accounts; the linked QoreX address counts without being listed |
+| PROOF.md with transaction hashes | done |
+| QoreX hybrid transaction hashes in the README | done |
+| Video, up to 3 minutes | done: https://youtu.be/HHKtv8JQ-wA, 177 s (2:57) |
+| Cover image (treat as required: Rules say so, Start says optional) | done: uploaded (`assets/cover.png`, 1920 x 1080) |
+| Create the project on the form (name, tagline, category, description) and link the repo | done: https://build.qorechain.io/p/qorebit |
 | Choose the registration level to match the category (the sign-up asks for Quantum Pass, Intermediate, Advanced or Expert) | author to confirm |
 | Check the raffle's excluded-country list when it is published (prizes cannot be paid where law or sanctions forbid) | before 16 Dec |
-| AI-native option ticked | to do, on the form |
-| Category: Quantum Pass chosen; ask whether `create-qorechain-dapp` is required for a signing tool | decided; the question is still to ask (section 2) |
-| Short post in the fest Discord (what it does, category, features) | to do: feedback before judging |
+| AI-native option ticked | done (Verified) |
+| Quantum Campus (special award) | the author is enrolled; the jury asks shortlisted teams for proof of enrolment by email |
+| Category: Quantum Pass | done; the organisers said the `fullstack-web` starter counts, and the generated app is `extension/demo` (README Credits) |
+| Short post in the fest Discord (what it does, category, features) | optional: feedback before judging |
 
 ## 7. What a juror may find (be honest about it)
 
 * **Originality rule.** The rules disqualify "copied or pre-built projects" and count only commits from 4 Nov. This repository is new (first commit 10 Nov); the QoreChain signer, screens, input, companion and extensions were written during the fest.
   The chain, the signer, the screens, the input, the companion and everything on QoreChain are new since 10 Nov. The README's Credits say so.
-* **No QoreX in the loop.** Qorebit is its own wallet; QoreX is only used for fest registration. The keys follow QoreSign's derivation, so the same
-  words open the same accounts in QoreX (vectors check this), but no feature has been tested through QoreX itself.
+* **QoreX.** Qorebit is its own wallet, and the demo site connects QoreX as a second option next to it (Quantum Pass). The keys follow QoreSign's derivation, so the same
+  words open the same accounts in QoreX (vectors check this). The QoreX sends are in PROOF.md; the chain records the signer, not the wallet brand, so the video shows the QoreX approval.
 * **"First" claim.** "May be the first post-quantum hardware wallet on open-source, verifiable hardware" is the author's belief, not a surveyed fact: word it as "to our knowledge" everywhere, and soften or drop it if a juror shows a counter-example. "Verifiable" means the chip is designed for inspection and publishes boot hashes; we ran `make audit` on the boot code only, and have not inspected the silicon.
 * **Hardware.** Signing and the testnet flows were run on a Dabao. The panel build's own display and buttons are the least tested part
   ([HARDWARE.md](HARDWARE.md)). The emulator path is what a judge can run.
