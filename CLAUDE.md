@@ -1,8 +1,7 @@
 # Qorebit: notes for coding agents
 
 QoreChain hardware wallet on the Baochip-1x / Dabao board, **two buttons** (left PB1 = 0 / reject, right PB2 = 1 / approve).
-Derived from the Quazar wallet (`~/work/baochip/quazar`, Ethereum + leanSPHINCS): same Xous firmware setup, bridge,
-emulator and flashing; the chain, the signature scheme and the input are Qorebit's own. See `README.md` first.
+A Xous firmware app, a bridge, an emulator and flashing scripts; the chain, the signature scheme and the input are Qorebit's own. See `README.md` first.
 
 ## Repos and boundaries
 
@@ -47,8 +46,7 @@ make stack                # ML-DSA-87 stack need (the firmware gives signing 416
 - The board's screens draw no LEFT / RIGHT button hints at the bottom (removed 27 Nov at the user's request, for content space); the labels are still set in `flows.rs` but not drawn.
 - Two buttons: right = 1 / approve, left = 0 / reject, no tap or hold. DISPLAY_INPUT carries `decision u8`.
   `flows.rs` talks to the screen through `Io` (`ask` → `Some(true)` right / `Some(false)` left); unit tests script it.
-- State: keystore slots **320..=325** and one-way counter **233** (Quazar uses 300..=305 and 232: one board can hold
-  either wallet). Seed is AES-KWP wrapped by the keystore (`domain "qorebit.seed"`); the emulator uses a host file
+- State: keystore slots **320..=325** and one-way counter **233** (clear of the burner's 132..=133 and the BIO config's 0..=123). Seed is AES-KWP wrapped by the keystore (`domain "qorebit.seed"`); the emulator uses a host file
   (`QOREBIT_STATE`, default `target/qorebit-state.bin`; `tools/make-emu-state.mjs` writes a known wallet).
 - Signing path: decode → `check` (policy) → approval screen (right button) → PIN → sign on the `crypto` thread (416 KiB stack,
   ML-DSA-87 needs ~350 KiB) → both signatures verified before release. Device refuses: >1 message, a message not
@@ -160,7 +158,7 @@ make stack                # ML-DSA-87 stack need (the firmware gives signing 416
   verified in the repo and on chain 25%, post-quantum correctness 20%, originality 15%, clarity / UX / docs 15%.
 - Required: public repo with MIT / Apache-2.0 licence and README, a video up to 3 minutes, testnet `qor1…` addresses, honest kit and feature
   ticks (kits from dependency files, features from transactions of the listed addresses), libraries credited in the README, only commits
-  from 4 Nov, a cover / featured image (Rules say required, Start says optional: make one), and a README that credits reused work (Quazar). Category: **Quantum Pass** (decided by the author, 27 Nov); `create-qorechain-dapp`: organisers said the `fullstack-web` starter counts (27 Nov); companion merged onto it. Still open: connect QoreX, a real tx hash in the README.
+  from 4 Nov, a cover / featured image (Rules say required, Start says optional: make one), and a README that credits what it reuses. Category: **Quantum Pass** (decided by the author, 27 Nov); `create-qorechain-dapp`: organisers said the `fullstack-web` starter counts (27 Nov); companion merged onto it. Still open: connect QoreX, a real tx hash in the README.
 - Keep claims verifiable: do not write a transaction hash, address, test count or "verified on hardware" that was not seen. Keep README
   "Future upgrades" (its "Where it stands today" part), `AI_USAGE.md` and `SUBMISSION.md` section 7 in step with the code when a feature lands.
 

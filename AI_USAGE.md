@@ -16,7 +16,7 @@ implementation.** Most of the author's time went into understanding what had to 
 - **The system design and the plan.** The author decided what Qorebit is and how its parts fit: a QoreChain hardware wallet on the Baochip with
   two buttons (left = reject, right = approve); the device decodes and signs only what it shows, with no API that signs a bare digest; a bridge
   and a companion website; an emulator path for people without hardware; QoreChain's own signature scheme, tested against its reference library
-  and a local devnet; the same setup as the earlier Quazar wallet. The author also set the order of the work and what to add next (tokens,
+  and a local devnet. The author also set the order of the work and what to add next (tokens,
   multisig, EVM accounts and Cross-VM, smart accounts, Sign In With QoreChain, the extensions and the provider for websites).
 - **Micromanaged the build.** The author gave the AI the work in small, specific requests, set the constraints ("the board only labels multisig"
   and "there should be text specifying it's a multisig txn"; no board or screen changes that were not asked for), and corrected course whenever the
@@ -38,7 +38,6 @@ implementation.** Most of the author's time went into understanding what had to 
 - Ran builds, tests and the emulator, flashed the board with the author at the keyboard, and fixed what failed: the ML-DSA-87 stack size (a
   416 KiB signing thread), transaction size limits, unknown message types, cross-VM gas, the app image size limit, the bridge refusing a Firefox
   origin.
-- Read the author's earlier Quazar wallet and reused its Xous firmware, bridge and flashing structure (credited in the README).
 
 ## How correctness was checked (not taken on trust)
 

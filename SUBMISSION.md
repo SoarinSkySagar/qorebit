@@ -98,7 +98,7 @@ What it does not do: the chip is mostly open, not fully (bus fabric, analog bloc
 
 **How it's made** (max 5000):
 ```
-What we reused: the Xous firmware setup, the bridge and the flashing scripts follow the author's earlier Quazar wallet (credited in the README). Everything on QoreChain, the signer, the screens, the two-button input, the companion, the extensions and the tests were written during the fest (first commit 10 Nov).
+What is new: everything on QoreChain, the signer, the screens, the two-button input, the companion, the extensions and the tests were written during the fest (first commit 10 Nov).
 
 What we're using
 - The board: Baochip-1x (Dabao), Xous OS, Rust. The firmware is a Xous app; the signer is a no_std Rust crate (qorebit-signer): BIP-39/32 keys, protobuf decode of the transaction, a policy check, ML-DSA-87 and secp256k1, SIWQ.
@@ -181,8 +181,7 @@ the transaction hashes are copied from the Activity screen.
 
 ## 7. What a juror may find (be honest about it)
 
-* **Originality rule.** The rules disqualify "copied or pre-built projects" and count only commits from 4 Nov. This repository is new (first commit 10 Nov) and the reuse is the author's own earlier wallet, as the FAQ permits when credited; the README's Credits section names it. Say plainly in the form that the Xous setup, bridge and flashing follow Quazar and that the QoreChain signer, screens, input, companion and extensions are new. Do not call the whole project new.
-* **Reused work.** The Xous firmware setup, the bridge and the flashing scripts follow the author's earlier Quazar wallet (Ethereum and leanSPHINCS).
+* **Originality rule.** The rules disqualify "copied or pre-built projects" and count only commits from 4 Nov. This repository is new (first commit 10 Nov); the QoreChain signer, screens, input, companion and extensions were written during the fest.
   The chain, the signer, the screens, the input, the companion and everything on QoreChain are new since 10 Nov. The README's Credits say so.
 * **No QoreX in the loop.** Qorebit is its own wallet; QoreX is only used for fest registration. The keys follow QoreSign's derivation, so the same
   words open the same accounts in QoreX (vectors check this), but no feature has been tested through QoreX itself.

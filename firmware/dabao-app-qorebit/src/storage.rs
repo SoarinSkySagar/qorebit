@@ -23,10 +23,10 @@ use sha2::{Digest, Sha256};
 use zeroize::Zeroizing;
 
 pub const MAGIC: &[u8; 8] = b"QORE0001";
-/// Keystore application slots of the Qorebit wallet: 320..=325 (the Quazar wallet uses 300..=305, the
-/// burner 132..=133, BIO config 0..=123), so one board can hold either without touching the other.
+/// Keystore application slots of the Qorebit wallet: 320..=325 (clear of the burner's 132..=133
+/// and the BIO config's 0..=123).
 pub const SEED_SLOT: usize = 320;
-/// The one-way counter of PIN attempts (application counters are 128..=255; Quazar uses 232).
+/// The one-way counter of PIN attempts (application counters are 128..=255).
 pub const OWC_BASE: usize = 233;
 
 pub type Slot = [u8; 32];

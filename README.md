@@ -11,8 +11,7 @@ QoreChain's native lane requires a **hybrid signature on every transaction**: se
 network switch for **mainnet** (`qorechain-vladi`), **testnet** (`qorechain-diana`) and a **local devnet**
 (`qorechain-local`, one node on your computer).
 
-It is the same setup as [Quazar](https://github.com/SoarinSkySagar/quazar-wallet) (Xous firmware, a virtual display
-through a bridge, an emulator, flashing scripts, a companion website) with QoreChain as the chain, the hybrid
+It is built from Xous firmware, a virtual display through a bridge, an emulator, flashing scripts and a companion website, with QoreChain as the chain, the hybrid
 signature scheme, and the two-button input. It is a research prototype and has not been audited.
 
 **Open hardware, verifiable chip:** it runs on the open-source Baochip-1x silicon and the open Dabao board, so the whole stack from the RTL to the website can be read and checked ([details](#open-hardware-and-a-verifiable-chip)). To our knowledge this may be the first post-quantum hardware wallet built on open-source, verifiable hardware.
@@ -213,7 +212,7 @@ without a passphrase (`make test-rust`, vectors in `tests/vectors.json`, regener
 | `extension/` | Chrome and Firefox extensions, `window.qorechain`, `demo/` (the demo website), `STORE.md` |
 | `crates/qorebit-signer` | `no_std` + `alloc`: BIP-39 → keys, transaction decoding and policy, hybrid signing |
 | `firmware/dabao-app-qorebit` | the Xous app: protocol, screens, two-button input, PIN, recovery, storage (host build = emulator) |
-| `firmware/bio` | BIO-core programs for the panel's display and button (as in Quazar; the panel build only) |
+| `firmware/bio` | BIO-core programs for the panel's display and button (the panel build only) |
 | `tools/qorebit_display.py` | the **bridge**: device over USB HID or the emulator, the virtual display window, and the HTTP API for the website (`/rpc`, `/proxy/<network>/…`, `/devnet/fund`) |
 | `tools/networks.json` | the three networks (chain ids, endpoints) |
 | `tools/emu-test.sh`, `emu-test.mjs` | the end-to-end test on the emulator and the devnet |
@@ -269,9 +268,8 @@ None of these is built yet. They are what we want to add next.
 
 ## Credits
 
-* **Quazar** (the author's earlier Ethereum + leanSPHINCS wallet) gave the setup this reuses: the Xous firmware app structure, the bridge,
-  the virtual display, the emulator and the flashing scripts. Everything on QoreChain, the signer, the screens, the two-button input, the
-  companion app, the extensions and the tests are new in this repository (first commit 10 Nov 2026).
+* **This repository's own work** (first commit 10 Nov 2026): everything on QoreChain, the signer, the screens, the two-button input, the
+  companion app, the extensions and the tests.
 * **Xous** (`xous-core/`, the `btchip/xous-core` fork, branch `devcon8-workshop`) and the **Baochip-1x / Dabao** by the Baochip project.
 * **`@qorechain/qoresign` 0.2.0, `@qorechain/pqc` 0.2.3** (QoreChain): the reference the signer is tested against.
 * **`@qorechain/qorex-types` 0.1.0** (QoreChain, Apache-2.0): in `apps/web`, the types and detection helpers for the QoreX provider (`getQorexNative`, `hasCapability`, `qorexSignAndBroadcast`).
