@@ -67,6 +67,5 @@ extension/dist-firefox/
 extension/store/
 
 # Generated app build output
-apps/web/dist/
 .vercel
 extension/demo/dist/

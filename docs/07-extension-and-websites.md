@@ -90,6 +90,6 @@ const { hash, height } = await window.qorechain.request({   // a transaction, si
 ```
 
 A send can be `{ toAddress, amount }` (the wallet fills in your account) or any message as `{ typeUrl, value: "<base64 protobuf>" }`. The returned sign-in object is the SIWQ signature (`ml-dsa-87-hybrid`) that `verifySiwq` from
-`@qorechain/qoresign` checks. The [walkthrough](../walkthrough.md) (section 6f) has more. `apps/web` is a small QoreChain dApp that connects QoreX or Qorebit and sends a transaction.
+`@qorechain/qoresign` checks. The [walkthrough](../walkthrough.md) (section 6f) has more. `extension/demo` is a small QoreChain dApp (the demo site) that connects QoreX or Qorebit and sends a transaction.
 
 Next: [8. Troubleshooting](08-troubleshooting.md)
