@@ -62,7 +62,7 @@ The wallet **refuses** a sign-in whose site is not the site asking, one for anot
 The demo site is a tiny page that uses `window.qorechain`:
 
 - the hosted copy: <https://qorebit-demo.vercel.app>, or
-- on your computer: `make demo-site`, then <http://localhost:8080>.
+- on your computer: `make demo-site` (the first run installs its packages), then <http://localhost:8080>. It is a `create-qorechain-dapp` app (`extension/demo`).
 
 With the extension installed and the device running:
 

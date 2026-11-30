@@ -215,8 +215,8 @@ bridge-emu: ## the bridge (+ window) alone, for an emulator started with `make e
 extension: ## build the browser extension (side panel) into extension/dist; load it unpacked in Chrome, Brave or Edge
 	$(ROOT)/extension/build.sh
 
-demo-site: ## serve the demo website for the extension's window.qorechain (connect, send) at http://localhost:8080
-	python3 -m http.server 8080 --bind 127.0.0.1 -d $(ROOT)/extension/demo
+demo-site: ## serve the demo website (a create-qorechain-dapp app: Qorebit via window.qorechain, QoreX via window.qorex) at http://localhost:8080
+	cd $(ROOT)/extension/demo && npm install --no-audit --no-fund && npm run dev -- --host 127.0.0.1 --port 8080
 
 extension-firefox: ## build the Firefox extension (sidebar) into extension/dist-firefox
 	$(ROOT)/extension/build.sh firefox
