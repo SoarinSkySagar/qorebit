@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { MsgSend } from "cosmjs-types/cosmos/bank/v1beta1/tx";
+import { verifySignIn } from "./verify.js";
 import { getQorexNative, qorexSignAndBroadcast, type QorexNativeProvider } from "@qorechain/qorex-types";
 
 // The Qorebit demo site, made from the `create-qorechain-dapp` fullstack-web starter. It uses two wallets side by side:
@@ -90,14 +91,17 @@ export function App(): JSX.Element {
       const chainId = await provider.request({ method: "qor_chainId" });
       // 2. the sign-in message: this site, this account, a fresh nonce, a short expiry
       const now = new Date();
+      const n = nonce();
       const message = siwqMessage({
-        domain: location.host, address: addr, statement: STATEMENT, uri: `${location.origin}/`, chainId, nonce: nonce(),
+        domain: location.host, address: addr, statement: STATEMENT, uri: `${location.origin}/`, chainId, nonce: n,
         issuedAt: now.toISOString(), expirationTime: new Date(now.getTime() + 10 * 60_000).toISOString(),
       });
       // 3. the wallet shows it, the device shows it and signs it with both keys
       const signature = await provider.request({ method: "qor_signIn", params: [{ message }] });
       setAccount(addr);
-      show({ signedInAs: addr, chainId, message, signature: { ...signature, pq: { ...signature.pq, signature: signature.pq.signature.slice(0, 40) + "… (" + signature.pq.signature.length + " base64 chars)" } } });
+      // 4. what a site's server does next: verify both signatures against the key the account registered on chain
+      const verification = await verifySignIn({ message, signature, address: addr, domain: location.host, nonce: n, chainId });
+      show({ signedInAs: addr, chainId, message, signature: { ...signature, pq: { ...signature.pq, signature: signature.pq.signature.slice(0, 40) + "… (" + signature.pq.signature.length + " base64 chars)" } }, verification });
     } catch (e) {
       setAccount(null);
       fail(e);

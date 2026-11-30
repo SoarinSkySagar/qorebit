@@ -70,6 +70,10 @@ With the extension installed and the device running:
 2. In step 2 enter a **To** address and an **Amount**, and click **Send with the wallet**. Review the Qorebit window, then approve on the device with your PIN. The result shows the transaction, with an **explorer** link
    under it.
 
+After step 1 the result also has a **verification** block: the page checks the signature it got back, the way a site's server would. It uses `verifySiwqWithChain` from `@qorechain/qoresign` to check
+both signatures (secp256k1 and ML-DSA-87) against the key the account has registered on the chain, and the site, the nonce, the chain and the expiry. `verified: true` means all of it passed; `verified: false`
+shows why (for example the account's post-quantum key is not registered yet, or the chain is not one this page can reach).
+
 Without the extension the page says it cannot find the wallet.
 
 ## QoreX

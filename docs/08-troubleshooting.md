@@ -1,6 +1,6 @@
 # 8. Troubleshooting
 
-[Guide index](README.md) · previous: [7. The browser extension and websites](07-extension-and-websites.md)
+[Guide index](README.md) · previous: [7. The browser extension and websites](07-extension-and-websites.md) · next: [9. Threat model](09-threat-model.md)
 
 Find the symptom, then the fix. Commands are for a terminal in the project folder.
 

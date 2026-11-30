@@ -2,6 +2,8 @@
 
 [![Built on QoreChain](https://build.qorechain.io/badge/qorebit.svg)](https://build.qorechain.io/p/qorebit)
 
+**Demo video (under 3 minutes):** <https://youtu.be/HHKtv8JQ-wA> · **Hosted demo site:** <https://qorebit-demo.vercel.app> · **Proof on the testnet:** [PROOF.md](PROOF.md)
+
 A hardware wallet for [QoreChain](https://qorechain.io) on the Baochip-1x (Dabao board), with **two buttons**:
 left is 0 / reject, right is 1 / approve. The device holds the keys, reads every transaction itself, shows it on
 its own screen, and signs only after you press the right button and enter the signing PIN.
@@ -30,6 +32,7 @@ post-quantum key ([`AA825C37…5101A5`](https://explore.qore.network/tx/AA825C37
 | Read | What it is |
 |---|---|
 | [Try it](#try-it) | three ways to try Qorebit, from no install to the emulator with the browser extension |
+| [docs/09-threat-model.md](docs/09-threat-model.md) | the threat model: what Qorebit defends against, what it does not, and how far each claim is tested |
 | [docs/README.md](docs/README.md) | **the user guide**: step-by-step chapters with device screenshots (setup, PIN, recovery words, passphrase, accounts, send, tokens, apps, the extension, troubleshooting) |
 | [walkthrough.md](walkthrough.md) | step by step: set up, set the PIN, send, tokens, Cross-VM, multisig, smart accounts, sign-in, the extension |
 | [PROOF.md](PROOF.md) | every testnet transaction with its hash, height and explorer link |
@@ -271,7 +274,7 @@ None of these is built yet. They are what we want to add next.
 * **This repository's own work** (first commit 10 Nov 2026): everything on QoreChain, the signer, the screens, the two-button input, the
   companion app, the extensions and the tests.
 * **Xous** (`xous-core/`, the `btchip/xous-core` fork, branch `devcon8-workshop`) and the **Baochip-1x / Dabao** by the Baochip project.
-* **`@qorechain/qoresign` 0.2.0, `@qorechain/pqc` 0.2.3** (QoreChain): the reference the signer is tested against.
+* **`@qorechain/qoresign` 0.2.0, `@qorechain/pqc` 0.2.3** (QoreChain): the reference the signer is tested against; the demo site also uses QoreSign's `verifySiwqWithChain` to check the sign-in signature it receives.
 * **`@qorechain/qorex-types` 0.1.0** (QoreChain, Apache-2.0): in `extension/demo`, the types and detection helpers for the QoreX provider (`getQorexNative`, `hasCapability`, `qorexSignAndBroadcast`).
 * **`@qorechain/sdk` 0.14.0 and `create-qorechain-dapp` 0.14.0** (QoreChain): `companion/` was started from the scaffolder's `fullstack-web` starter.
   The command we ran (into a scratch folder):
@@ -287,8 +290,9 @@ None of these is built yet. They are what we want to add next.
 * **`extension/demo`: the generated app (the demo site).** Created the same way (`npx create-qorechain-dapp@0.14.0 demo --template fullstack-web --network testnet --package-manager npm --no-install --yes`,
   into a scratch folder, then moved to `extension/demo`), structure kept (`src/main.tsx`, `src/App.tsx`, `vite.config.ts`, `tsconfig.json`). `src/App.tsx` is the page: sign in and send with **Qorebit** (`window.qorechain`) or
   **QoreX** (`window.qorex`, through `@qorechain/qorex-types`). Hosted at <https://qorebit-demo.vercel.app>; locally `make demo-site`.
-* Rust crates `fips204` (ML-DSA), `k256` (secp256k1), RustCrypto's `sha2`, `sha3`, `ripemd`, `hmac`, plus `bech32`, `bip39` and `zeroize`; React, Vite
-  and TypeScript in the companion. See `Cargo.lock` and `companion/package.json`.
+* Rust crates `fips204` (ML-DSA), `k256` (secp256k1), RustCrypto's `sha2`, `sha3`, `ripemd`, `hmac`, plus `bech32`, `bip39`, `zeroize`, `hex` and `serde_json`; in the firmware also `embedded-graphics`,
+  `getrandom` and the Xous crates from `xous-core` (`xous-ipc`, `xous-names`, `utralib`, `bao1x-api`, `bao1x-hal`, `usb-bao1x`, `keystore-api`, `log-server`); React (`react`, `react-dom`), Vite (`@vitejs/plugin-react`),
+  TypeScript and `cosmjs-types` in the companion and the demo site. See `Cargo.lock` and `companion/package.json`.
 * The code was written with Claude Code (Anthropic) under the author's direction: [AI_USAGE.md](AI_USAGE.md).
 
 See [CLAUDE.md](CLAUDE.md) for working notes and [firmware/dabao-app-qorebit/README.md](firmware/dabao-app-qorebit/README.md)
