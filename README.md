@@ -4,6 +4,8 @@
 
 **Demo video (under 3 minutes):** <https://youtu.be/HHKtv8JQ-wA> · **Hosted demo site:** <https://qorebit-demo.vercel.app> · **Proof on the testnet:** [PROOF.md](PROOF.md)
 
+<p align="center"><img src="docs/img/board.jpg" alt="Qorebit on a breadboard: a Baochip Dabao, two push buttons and an ST7789 display" width="340"><br><sub>Qorebit's board: a Baochip Dabao (top), two push buttons (middle) and an ST7789 display (bottom), wired on a breadboard (the panel build, see [HARDWARE.md](HARDWARE.md)).</sub></p>
+
 A hardware wallet for [QoreChain](https://qorechain.io) on the Baochip-1x (Dabao board), with **two buttons**:
 left is 0 / reject, right is 1 / approve. The device holds the keys, reads every transaction itself, shows it on
 its own screen, and signs only after you press the right button and enter the signing PIN.

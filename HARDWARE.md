@@ -1,5 +1,7 @@
 # Hardware: pin connections and board bring-up
 
+<p align="center"><img src="docs/img/board.jpg" alt="The panel build on a breadboard: the Dabao at the top, two buttons in the middle, the ST7789 display at the bottom" width="340"><br><sub>The panel build as wired for Qorebit: the Dabao (top), the two buttons (middle) and the ST7789 display (bottom).</sub></p>
+
 Qorebit runs on the **Baochip-1x Dabao** board: open-source hardware (the board's KiCad files and the chip's RTL are CERN-OHL-W-2.0, `github.com/baochip/dabao` and `github.com/baochip/baochip-1x`) around a chip designed to be verified (README, "Open hardware and a verifiable chip"). To check your own board's boot code against Baochip's published hashes, put it in its bootloader and run `make audit` (read-only). There are two ways to use it, and only the second needs any wiring.
 
 | Mode | Screen | Button | Wiring |
