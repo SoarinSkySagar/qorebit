@@ -276,7 +276,7 @@ None of these is built yet. They are what we want to add next.
 * **This repository's own work** (first commit 10 Nov 2026): everything on QoreChain, the signer, the screens, the two-button input, the
   companion app, the extensions and the tests.
 * **Xous** (`xous-core/`, the `btchip/xous-core` fork, branch `devcon8-workshop`) and the **Baochip-1x / Dabao** by the Baochip project.
-* **`@qorechain/qoresign` 0.2.0, `@qorechain/pqc` 0.2.3** (QoreChain): the reference the signer is tested against; the demo site also uses QoreSign's `verifySiwqWithChain` to check the sign-in signature it receives.
+* **`@qorechain/qoresign` 0.2.0, `@qorechain/pqc` 0.2.3** (QoreChain): the reference the signer is tested against; the demo site also uses QoreSign's `verifySiwqWithChain` to check the sign-in signature it receives, and has a no-wallet **Verify a sign-in** box that runs the same check on a pasted signature against the testnet.
 * **`@qorechain/qorex-types` 0.1.0** (QoreChain, Apache-2.0): in `extension/demo`, the types and detection helpers for the QoreX provider (`getQorexNative`, `hasCapability`, `qorexSignAndBroadcast`).
 * **`@qorechain/sdk` 0.14.0 and `create-qorechain-dapp` 0.14.0** (QoreChain): `companion/` was started from the scaffolder's `fullstack-web` starter.
   The command we ran (into a scratch folder):

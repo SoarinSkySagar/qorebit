@@ -12,3 +12,4 @@ pre { background: #140e24; border: 1px solid #302452; border-radius: 10px; paddi
 .note a { color: #c4b5fd; font-weight: 650; }
 .muted { color: #a397c4; font-size: 13px; }
 label.muted { display: block; }
+textarea { width: 100%; box-sizing: border-box; padding: 9px 11px; margin: 4px 0 10px; background: #140e24; color: #f3eeff; border: 1px solid #302452; border-radius: 9px; font: 12px/1.4 ui-monospace, monospace; }

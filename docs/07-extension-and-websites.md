@@ -74,6 +74,9 @@ After step 1 the result also has a **verification** block: the page checks the s
 both signatures (secp256k1 and ML-DSA-87) against the key the account has registered on the chain, and the site, the nonce, the chain and the expiry. `verified: true` means all of it passed; `verified: false`
 shows why (for example the account's post-quantum key is not registered yet, or the chain is not one this page can reach).
 
+**No wallet needed:** section 3 of the page, **Verify a sign-in**, runs the same check on a message and signature you paste. Press **Fill in an example** and then **Verify against the chain**: the page reads the account's registered post-quantum key from the testnet
+and reports `verified: true`. The example was signed in software with QoreSign by a test account, not by the Qorebit device. The page reads the site and the nonce from the message; a real site compares them with the ones it issued. Change one letter of the message and it fails.
+
 Without the extension the page says it cannot find the wallet.
 
 ## QoreX

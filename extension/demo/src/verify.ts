@@ -1,3 +1,4 @@
+import { parseSiwqMessage } from "@qorechain/qoresign";
 import { verifySiwqWithChain } from "@qorechain/qoresign/network";
 
 // Public REST endpoints that answer browsers (they send Access-Control-Allow-Origin: *). A local devnet is not listed: this page cannot reach it.
@@ -29,6 +30,8 @@ export async function verifySignIn(args: {
   chainId: string;
   rest?: string;
   fetch?: typeof fetch;
+  /** Check as of this time (the example was signed a while ago and sign-ins expire after ten minutes). Default: now. */
+  now?: Date;
 }): Promise<Verification> {
   const rest = args.rest ?? REST[args.chainId];
   if (!rest) return { verified: false, error: `not checked: no public REST endpoint for ${args.chainId} in this page` };
@@ -42,6 +45,7 @@ export async function verifySignIn(args: {
       chainId: args.chainId,
       rest,
       ...(args.fetch ? { fetch: args.fetch } : {}),
+      ...(args.now ? { now: args.now } : {}),
     });
     return {
       verified: true,
@@ -52,4 +56,24 @@ export async function verifySignIn(args: {
   } catch (e: any) {
     return { verified: false, error: e?.message ?? String(e) };
   }
+}
+
+/**
+ * The "Verify a sign-in" box: a message and a signature pasted by hand. The site and nonce are read from the message itself, so this shows that the signatures are valid
+ * for that message and that the account's registered key made them; a real site compares the site and the nonce with the ones it issued.
+ */
+export async function checkPasted(message: string, signatureJson: string, now?: Date, opts: { rest?: string; fetch?: typeof fetch } = {}): Promise<Verification> {
+  let signature: unknown;
+  try {
+    signature = JSON.parse(signatureJson);
+  } catch {
+    return { verified: false, error: "the signature is not valid JSON" };
+  }
+  let f: ReturnType<typeof parseSiwqMessage>;
+  try {
+    f = parseSiwqMessage(message);
+  } catch (e: any) {
+    return { verified: false, error: `not a Sign In With QoreChain message: ${e?.message ?? e}` };
+  }
+  return verifySignIn({ message, signature, address: f.address, domain: f.domain, nonce: f.nonce, chainId: f.chainId, ...(now ? { now } : {}), ...opts });
 }

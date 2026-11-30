@@ -3,7 +3,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSiwqMessage, signSiwq, deriveClassicalKey, deriveCanonicalPqKey, addressFromPublicKey } from "@qorechain/qoresign";
-import { verifySignIn } from "../src/verify.ts";
+import { verifySignIn, checkPasted } from "../src/verify.ts";
+import { EXAMPLE } from "../src/example.ts";
+import { parseSiwqMessage } from "@qorechain/qoresign";
 
 const MNEMONIC = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about";
 const classicalKey = deriveClassicalKey({ mnemonic: MNEMONIC, index: 0 });
@@ -81,4 +83,37 @@ test("a chain this page cannot reach is reported as not checked", async () => {
   const v = await verifySignIn({ message: s.message, signature: s.signature, address, domain: DOMAIN, nonce: NONCE, chainId: "qorechain-local" });
   assert.equal(v.verified, false);
   assert.match(v.error, /not checked/);
+});
+
+test("the paste box: a real message and signature verify, reading the site and nonce from the message", async () => {
+  const s = signIn();
+  const v = await checkPasted(s.message, JSON.stringify(s.signature), undefined, { rest: "https://rest.test", fetch: chain() });
+  assert.equal(v.verified, true, v.error);
+});
+
+test("the paste box: a signature that is not JSON is refused", async () => {
+  const v = await checkPasted(signIn().message, "not json");
+  assert.equal(v.verified, false);
+  assert.match(v.error, /JSON/);
+});
+
+test("the paste box: text that is not a sign-in message is refused", async () => {
+  const v = await checkPasted("please sign this", "{}");
+  assert.equal(v.verified, false);
+  assert.match(v.error, /not a Sign In With QoreChain message/);
+});
+
+test("the paste box: a changed message no longer verifies", async () => {
+  const s = signIn();
+  const v = await checkPasted(s.message.replace("Sign in to the Qorebit demo site", "Sign in to the Evil site"), JSON.stringify(s.signature), undefined, { rest: "https://rest.test", fetch: chain() });
+  assert.equal(v.verified, false);
+});
+
+test("the built-in example is a well-formed sign-in message with a hybrid signature", () => {
+  const f = parseSiwqMessage(EXAMPLE.message);
+  assert.equal(f.chainId, "qorechain-diana");
+  assert.match(f.address, /^qor1/);
+  assert.equal(EXAMPLE.signature.signatureType, "ml-dsa-87-hybrid");
+  assert.ok(EXAMPLE.signature.pq.signature.length > 1000);
+  assert.ok(new Date(EXAMPLE.checkedAt) > new Date(f.issuedAt));
 });

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { MsgSend } from "cosmjs-types/cosmos/bank/v1beta1/tx";
-import { verifySignIn } from "./verify.js";
+import { checkPasted, verifySignIn } from "./verify.js";
+import { EXAMPLE } from "./example.js";
 import { getQorexNative, qorexSignAndBroadcast, type QorexNativeProvider } from "@qorechain/qorex-types";
 
 // The Qorebit demo site, made from the `create-qorechain-dapp` fullstack-web starter. It uses two wallets side by side:
@@ -51,6 +52,8 @@ export function App(): JSX.Element {
   const [memo, setMemo] = useState("");
   const [out, setOut] = useState("nothing yet");
   const [tx, setTx] = useState("");
+  const [vMsg, setVMsg] = useState("");
+  const [vSig, setVSig] = useState("");
 
   const show = (v: unknown): void => {
     setOut(typeof v === "string" ? v : JSON.stringify(v, null, 2));
@@ -111,6 +114,18 @@ export function App(): JSX.Element {
   function signOut(): void {
     setAccount(null);
     show("signed out");
+  }
+
+  // "Verify a sign-in": check a message and its signature, no wallet needed
+  function fillExample(): void {
+    setVMsg(EXAMPLE.message);
+    setVSig(JSON.stringify(EXAMPLE.signature, null, 2));
+  }
+  async function verifyPasted(): Promise<void> {
+    show("checking against the chain…");
+    const asOf = vMsg === EXAMPLE.message ? new Date(EXAMPLE.checkedAt) : undefined; // the example was signed a while ago
+    const verification = await checkPasted(vMsg, vSig, asOf);
+    show({ verification, ...(asOf ? { checkedAsOf: EXAMPLE.checkedAt, note: "the example expires ten minutes after it was signed, so it is checked as of one minute after" } : {}) });
   }
 
   async function sendWithWallet(): Promise<void> {
@@ -214,6 +229,17 @@ export function App(): JSX.Element {
       <label className="muted">Memo (optional) <input value={memo} onChange={(e) => setMemo(e.target.value)} maxLength={120} /></label>
       <button onClick={() => void sendWithWallet()} disabled={!account}>Send with the wallet</button>
       {account && <button className="secondary" onClick={signOut}>Sign out</button>}
+
+      <h2>3. Verify a sign-in (no wallet needed)</h2>
+      <p className="muted">
+        This is what a site's server does after "Sign in with QoreChain": it checks both signatures (secp256k1 and ML-DSA-87) against the post-quantum key the account has registered on the chain
+        (<code>verifySiwqWithChain</code> from <code>@qorechain/qoresign</code>, reading the testnet). Paste a message and its signature, or press the button for an example. The example was made in software
+        with a test account, not by the Qorebit device. The site and the nonce are read from the message; a real site compares them with the ones it issued.
+      </p>
+      <button className="secondary" style={{ marginLeft: 0 }} onClick={fillExample}>Fill in an example</button>
+      <label className="muted">Message <textarea value={vMsg} onChange={(e) => setVMsg(e.target.value)} rows={7} spellCheck={false} /></label>
+      <label className="muted">Signature (JSON) <textarea value={vSig} onChange={(e) => setVSig(e.target.value)} rows={7} spellCheck={false} /></label>
+      <button onClick={() => void verifyPasted()} disabled={!vMsg.trim() || !vSig.trim()}>Verify against the chain</button>
 
       <h2>Result</h2>
       <pre>{out}</pre>
