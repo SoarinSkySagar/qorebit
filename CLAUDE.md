@@ -162,7 +162,7 @@ make stack                # ML-DSA-87 stack need (the firmware gives signing 416
   ticks (kits from dependency files, features from transactions of the listed addresses), libraries credited in the README, only commits
   from 4 Nov, a cover / featured image (Rules say required, Start says optional: make one), and a README that credits reused work (Quazar). Category: **Quantum Pass** (decided by the author, 27 Nov); `create-qorechain-dapp`: organisers said the `fullstack-web` starter counts (27 Nov); companion merged onto it. Still open: connect QoreX, a real tx hash in the README.
 - Keep claims verifiable: do not write a transaction hash, address, test count or "verified on hardware" that was not seen. Keep README
-  "Honest status", `AI_USAGE.md` and `SUBMISSION.md` section 7 in step with the code when a feature lands.
+  "Future upgrades" (its "Where it stands today" part), `AI_USAGE.md` and `SUBMISSION.md` section 7 in step with the code when a feature lands.
 
 ## The user guide (`docs/`)
 

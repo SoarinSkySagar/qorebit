@@ -229,7 +229,9 @@ three networks in `tools/networks.json` (reads and the broadcast only, an allowl
 localhost origins. The website also checks, before signing, that the node it talks to reports the chain id of the
 selected network.
 
-## Honest status
+## Future upgrades
+
+### Where it stands today
 
 * **Verified:** the Rust signer against `@qorechain/qoresign` (keys, addresses, both signatures, the whole `TxRaw`, v1 and v2);
   the firmware in the emulator against a real node (`make test-emu`, 58 checks: registration, transfers, reject / approve, PIN lockout,
@@ -238,12 +240,32 @@ selected network.
   SRAM), transfers, tokens, Cross-VM calls and smart accounts on the testnet, the demo website with the Chrome and Firefox extensions. The
   panel build (own ST7789 display and the buttons on PB1 / PB2, [HARDWARE.md](HARDWARE.md)) is the least tested part.
 * The dev build draws the screen on the laptop, so malware there could fake the screen and the button. The real wallet is the panel build.
-* One message per transaction. Not built: raw EVM transactions (the EVM window), off-chain message signing (`qor_signMessage`), linking keys
-  and relayed execution for smart accounts, a website staking page (staking messages are shown and signed by the device).
+* One message per transaction.
 * The extension has been run by the author in a real browser against the demo site (connect, Sign In With QoreChain, send; the Firefox build
   with a board). The Chrome build is tested by scripts and `web-ext`-style checks; neither is published (see `extension/STORE.md`).
   Firefox needs one extra step the first time (the bridge must be told its address).
-* Mainnet is reachable from the website. Nothing here has been tried with real funds. Use the testnet first. Not audited.
+* Mainnet is reachable from the website. Nothing here has been tried with real funds. Use the testnet first. **A research prototype, not audited.**
+
+### Planned upgrades
+
+None of these is built yet. They are what we want to add next.
+
+**Hardware ideas**
+
+* **A fingerprint scanner instead of the PIN.** Today you approve a signature with the two buttons and then type an 8-press PIN. The plan is a fingerprint sensor on the
+  board that replaces the PIN: touch the sensor to unlock signing. The two buttons would stay for approving or rejecting what the screen shows. What still has to be worked out
+  is which sensor to use and how the fingerprint is matched and stored, so that the print never leaves the device and a copy of the print is never needed to sign.
+* **A tamper-detection wire.** A thin wire is run through the device. One pin sends a **random signal** into one end of the wire, and a second pin at the other end reads it back.
+  The device knows what it sent, so if what arrives is not what was expected (the wire was cut, bridged or probed), it knows the case has been **physically tampered with** and the
+  wallet **stops working**: it refuses to sign, and can wipe its keys. Because the signal is random each time, replaying a recording of it should not fool the check. This needs a
+  board layout that routes the wire around the parts worth protecting, and a decision on what "stops working" does to the wallet.
+
+**Software ideas**
+
+* **Raw EVM transactions** (the EVM window): signing EVM transactions directly, not only through a Cross-VM call.
+* **Off-chain message signing** for pages (`qor_signMessage`).
+* **Smart accounts, further:** linking keys and relayed execution.
+* **A staking page on the website.** Staking messages are already shown and signed by the device; the website has no page for them yet.
 
 ## Credits
 

@@ -15,7 +15,7 @@ steps are `cd companion && npm ci`, then `extension/build.sh firefox`). Commit f
   first upload, add the id the dashboard shows as a second line in `extension/EXTENSION_ID` (the bridge reads every line). Firefox gives each install a
   random `moz-extension://<uuid>`: the wallet shows it when the bridge refuses it, and the user starts the bridge with
   `QOREBIT_EXTENSION_ORIGINS=moz-extension://<uuid> make board-panel` (once per install). That is a real rough edge for ordinary users.
-* **It is an unaudited research prototype** (README, "Honest status"). Say that in the description; do not present it as a finished product for real funds.
+* **It is an unaudited research prototype** (README, "Future upgrades", "Where it stands today"). Say that in the description; do not present it as a finished product for real funds.
 
 ## Chrome Web Store
 
